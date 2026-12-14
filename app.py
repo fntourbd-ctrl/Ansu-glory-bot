@@ -106,7 +106,7 @@ os.makedirs(TEMPLATES_DIR, exist_ok=True)
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
 TOKEN_CACHE_TTL = 21600
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "ansukanby")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Admin26")
 OWNER_PASSWORD = os.environ.get("OWNER_PASSWORD", "devloperabir26")
 GENERATE_BATCH_TIMEOUT = 105.0
 
@@ -202,19 +202,19 @@ def print_colored(text: str, color: str = Colors.WHITE):
 
 
 def print_success(text: str):
-    print_colored(f"[ABIR OK] {text}", Colors.GREEN)
+    print_colored(f"[ANSU OK] {text}", Colors.GREEN)
 
 
 def print_error(text: str):
-    print_colored(f"[ABIR ERR] {text}", Colors.RED)
+    print_colored(f"[ANSU ERR] {text}", Colors.RED)
 
 
 def print_warning(text: str):
-    print_colored(f"[ABIR WARN] {text}", Colors.YELLOW)
+    print_colored(f"[ANSU WARN] {text}", Colors.YELLOW)
 
 
 def print_info(text: str):
-    print_colored(f"[ABIR INFO] {text}", Colors.CYAN)
+    print_colored(f"[ANSU INFO] {text}", Colors.CYAN)
 
 
 # ==================== BOT STATE ====================
@@ -256,7 +256,7 @@ class BotState:
                 self.logs = self.logs[-600:]
             lvl = (level or "info").lower()
             color = Colors.CYAN if lvl == "info" else (Colors.GREEN if lvl in ("success", "ok") else (Colors.RED if lvl == "error" else Colors.YELLOW))
-            print_colored(f"[{t}] [ABIR-{lvl.upper()}] {msg}", color)
+            print_colored(f"[{t}] [ANSU-{lvl.upper()}] {msg}", color)
         except Exception:
             pass
 
@@ -2769,7 +2769,7 @@ async def create_four_accounts(
                 cache_set(uid_s, entry)
                 br_engine.cache_set(uid_s, entry)
 
-        _prog(f"[LAUNCH] Launching {len(accounts)} ANSU GLORY BOT bot workers into lobby...")
+        _prog(f"[LAUNCH] Launching {len(accounts)} ANSU GLORY BOT BR Glory bot workers into lobby...")
         launched_count = 0
         launched_acc_ids = []
         for i, a in enumerate(accounts):
@@ -2816,7 +2816,7 @@ async def create_four_accounts(
                 launch_meta["refunded"] = count - launched_count
 
         launch_meta["stage_text"] = f"Group ready · {launched_count}/{count} bots live!"
-        _prog(f"[READY] All {launched_count} ANSU GLORY BOT bots active & matchmaking!")
+        _prog(f"[READY] All {launched_count} ANSU GLORY BOT BR Rank Glory bots active & matchmaking!")
         return accounts
 
     except Exception as e:
@@ -3138,7 +3138,7 @@ async def api_create_team(request):
         }
         _sync_global_creating_flag()
         asyncio.create_task(create_four_accounts(region, clan_id, count, "ABIR", owner_username=owner_clean, launch_id=launch_id))
-        return aiohttp.web.json_response({"ok": True, "launch_id": launch_id, "msg": f"Creating {count} ANSU GLORY BOT accounts for {region}..."})
+        return aiohttp.web.json_response({"ok": True, "launch_id": launch_id, "msg": f"Creating {count} ANSU GLORY BOT bots for {region}..."})
     except Exception as e:
         return aiohttp.web.json_response({"ok": False, "error": str(e)})
 

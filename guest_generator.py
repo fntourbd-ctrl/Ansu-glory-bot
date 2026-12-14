@@ -108,7 +108,7 @@ class Config:
         "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "en"
     }
 
-    BRAND = "Developer Abir"
+    BRAND = "ANSU GLORY BOT"
     PASSWORD_PREFIX = "ABIR"
     NICK_PREFIX = "ᴀʙɪʀ"
 
@@ -1802,5 +1802,5 @@ class AccountGenerator:
         if not results and errs:
             cls.last_error = errs[-1]
             _emit(f"[DIAG] Upstream reason: {errs[-1]}")
-        _emit(f"Generated {len(results)}/{target_count} Developer Abir accounts successfully.")
+        _emit(f"Generated {len(results)}/{target_count} ANSU GLORY BOT accounts successfully.")
         return results
